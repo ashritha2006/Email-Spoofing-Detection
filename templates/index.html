@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Spoofing Detection Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f5f6fa;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type=text] {
+            padding: 8px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 8px 15px;
+            background: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1f6391;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .ok { color: green; }
+        .fail { color: red; }
+    </style>
+</head>
+<body>
+    <h1>📧 Email Spoofing Detection Tool</h1>
+    <form method="post">
+        <input type="text" name="domain" placeholder="Enter domain (e.g., gmail.com)" required>
+        <button type="submit">Check</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>Results for {{ result.domain }}</h2>
+        <p><b>SPF:</b> <span class="{{ 'ok' if '✅' in result.spf else 'fail' }}">{{ result.spf }}</span></p>
+        <p><b>DKIM:</b> <span class="{{ 'ok' if '✅' in result.dkim else 'fail' }}">{{ result.dkim }}</span></p>
+        <p><b>DMARC:</b> <span class="{{ 'ok' if '✅' in result.dmarc else 'fail' }}">{{ result.dmarc }}</span></p>
+    </div>
+    {% endif %}
+</body>
+</html>
